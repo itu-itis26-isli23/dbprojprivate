@@ -1,0 +1,30 @@
+<!-- Shared page shell for the ABROAD demo. -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ABROAD{% endblock %}</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", sans-serif; color: #1c1c1c; background: #f6f7f4; }
+    header, main { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 24px 0 8px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    p { line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; }
+    form { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+    select, button { font: inherit; padding: 6px 8px; }
+    .error { background: #fff4f0; border: 1px solid #e0b0a4; padding: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ABROAD</h1>
+    <p>Şarj istasyonu rezervasyon sistemi. Bu sayfa ham SQL çalıştırır.</p>
+  </header>
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!-- Active station list returned by sql/queries/flask_list_stations.sql. -->
+{% extends "base.html" %}
+{% block title %}İstasyonlar · ABROAD{% endblock %}
+{% block body %}
+  <form method="get" action="/stations">
+    <label for="city">Şehir</label>
+    <select id="city" name="city">
+      <option value="">Tümü</option>
+      {% for name in cities %}
+        <option value="{{ name }}" {% if name == city %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Listele</button>
+  </form>
+
+  {% if error %}
+    <p class="error">Veritabanına bağlanılamadı. MySQL çalışıyor olmalı ve .env doğru olmalı. {{ error }}</p>
+  {% elif rows %}
+    <table>
+      <thead>
+        <tr>
+          <th>İstasyon</th>
+          <th>Şehir</th>
+          <th>İlçe</th>
+          <th>Nokta</th>
+          <th>Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.city }}</td>
+            <td>{{ row.district }}</td>
+            <td>{{ row.point_count }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aktif istasyon yok.</p>
+  {% endif %}
+{% endblock %}
