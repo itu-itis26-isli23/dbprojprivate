@@ -45,6 +45,7 @@ def main() -> None:
     try:
         cursor = connection.cursor()
         # Session clock is Turkey time so TIMESTAMP seed values stay on the meeting dates.
+        cursor.execute("SET NAMES utf8mb4 COLLATE utf8mb4_turkish_ci")
         cursor.execute("SET time_zone = '+03:00'")
         cursor.execute(
             f"CREATE DATABASE IF NOT EXISTS `{database}` "

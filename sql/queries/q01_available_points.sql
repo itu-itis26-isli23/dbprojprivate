@@ -4,6 +4,7 @@
 -- C1, then A1, A2, A3, then B1, B2. Point A2 is booked only at 10:00-11:00.
 -- Owner: Muhammed Emin Adıyaman. Push this file to ABROAD on 2 Dec 2026.
 
+SET NAMES utf8mb4 COLLATE utf8mb4_turkish_ci;
 SET @city = 'İstanbul';
 SET @connector = 'CCS2';
 SET @slot_start = '2026-12-28 12:00:00';

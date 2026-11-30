@@ -37,6 +37,8 @@ def get_connection():
     )
     cursor = connection.cursor()
     try:
+        # Match the schema collation so Turkish literals compare with city names.
+        cursor.execute("SET NAMES utf8mb4 COLLATE utf8mb4_turkish_ci")
         cursor.execute("SET time_zone = '+03:00'")
     finally:
         cursor.close()

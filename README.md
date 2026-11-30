@@ -46,15 +46,17 @@ python run.py
 
 Tarayıcı: `http://127.0.0.1:5000/stations`
 
-`.env` içindeki kullanıcı, veritabanı oluşturma yetkisine sahip olmalıdır. `init_db.py` yalnızca `abroad` veritabanındaki proje tablolarını siler ve yeniden kurar.
+`.env` içindeki şifre `change-me` kalırsa Flask `1045 Access denied` verir. Bu makinedeki root şifresi `abroad` değeridir. `MYSQL_PASSWORD=abroad` yaz. `init_db.py` yalnızca `abroad` veritabanındaki proje tablolarını siler ve yeniden kurar.
 
 Örnek hesapların şifresi `Test1234!` değeridir. Veritabanında bcrypt özeti durur.
 
-Seed kurallarını MySQL olmadan denetlemek için:
+Seed kurallarını ve MySQL testlerini çalıştırmak için:
 
 ```
-python scripts/test_sql_split.py
+python -m unittest discover -s tests -v
 ```
+
+Bu makinede MySQL 9.7 LTS scoop ile kuruludur. Servis değildir. Sunucu kapalıysa ayrı bir terminalde `mysqld --console --port=3306` çalıştır. Yerel root şifresi `abroad` değeridir. `.env` repoya girmez.
 
 ## Toplantıda gösterilecekler
 
